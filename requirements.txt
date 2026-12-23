@@ -1,0 +1,6 @@
+customtkinter>=5.2,<7
+Pillow>=10.0
+PyMySQL>=1.1
+matplotlib>=3.8,<4
+tkintermapview>=1.32,<2
+winrt-Windows.Devices.Geolocation>=3.2.1; platform_system == "Windows"
