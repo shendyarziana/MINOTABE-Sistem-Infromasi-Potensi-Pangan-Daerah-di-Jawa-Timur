@@ -80,17 +80,8 @@ masuk.
 
 ## Tren Harga Produsen
 
-Menu Tren Harga Produsen menampilkan harga produsen tingkat Provinsi Jawa Timur,
-bukan harga per kabupaten/kota. Sebelum memakai menu tersebut, pilih database
-`minotabe`, buat backup, lalu jalankan `tambahan_harga.sql` jika tabel
-`harga_komoditas` dan `harga_produsen` belum tersedia. Jangan jalankan ulang
-`minotabe.sql` pada database yang sudah berisi data karena skrip utama itu
-menghapus dan membuat ulang tabel inti.
+Menu **Tren Harga Produsen** menampilkan data harga produsen tingkat Provinsi Jawa Timur yang bersumber dari Badan Pusat Statistik (BPS), bukan harga per kabupaten/kota. Sebelum memakai menu tersebut, pilih database `minotabe`, buat backup, lalu jalankan `tambahan_harga.sql` jika tabel `harga_komoditas` dan `harga_produsen` belum tersedia. Jangan jalankan ulang `minotabe.sql` pada database yang sudah berisi data karena skrip utama tersebut menghapus dan membuat ulang tabel inti.
 
-Komoditas dan pilihan semester di halaman harga dimuat dari data yang tersedia
-di database; periode yang belum ada datanya tidak ditampilkan. Tabel ringkasan
-memuat semua komoditas yang memiliki harga pada kedua bulan pembanding di akhir
-semester. Kartu perubahan harga tetap merangkum tujuh komoditas utama. File
-`query_tren_harga.sql` adalah referensi query `SELECT` yang dipakai aplikasi,
-bukan skrip migrasi untuk dijalankan di phpMyAdmin. Placeholder query mengikuti
-format PyMySQL (`%s`).
+Komoditas dan pilihan semester pada halaman harga dimuat berdasarkan data yang tersedia di database. Periode yang belum memiliki data tidak ditampilkan. Tabel ringkasan memuat semua komoditas yang memiliki harga pada kedua bulan pembanding di akhir semester. Sementara itu, kartu perubahan harga tetap merangkum tujuh komoditas utama.
+
+File `query_tren_harga.sql` merupakan referensi query `SELECT` yang digunakan aplikasi, bukan skrip migrasi yang perlu dijalankan melalui phpMyAdmin. Placeholder query mengikuti format PyMySQL (`%s`).
