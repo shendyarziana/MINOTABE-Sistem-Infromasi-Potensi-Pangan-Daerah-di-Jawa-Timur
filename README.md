@@ -33,7 +33,7 @@
 - Jika ingin mendaftarkan akun SPPG menggunakan email, jalankan kelola_email_sppg.py terlebih dahulu untuk menambahkan dan mengelola daftar email yang diizinkan melakukan pendaftaran akun.
 
 
-## INFOMRASI DATA YANG DIGUNAKAN
+## INFOMRASI DATA YANG DIGUNAKAN DAN INFORMASI PENGGUNAAN DATA
 ## Peta perbandingan wilayah
 
 Halaman perbandingan menggunakan tile OpenStreetMap (OSM) melalui layanan daring OpenStreetMap.de sebagai latar belakang peta. Oleh karena itu, komputer yang menjalankan aplikasi GUI harus terhubung ke internet agar peta dapat ditampilkan. Sementara itu, batas administrasi kabupaten/kota yang digunakan untuk visualisasi disimpan secara lokal dalam format GeoJSON.
@@ -42,7 +42,7 @@ Data batas administrasi wilayah Jawa Timur diperoleh dari Badan Informasi Geospa
 
 Sumber data batas wilayah:
 
-Badan Informasi Geospasial (BIG): Layanan Batas Wilayah Administrasi Kabupaten/Kota.
+Badan Informasi Geospasial (BIG): [Layanan Batas Wilayah Administrasi Kabupaten/Kota.](https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KABKOTA_AR/MapServer/0)
 
 Koordinat acuan setiap kabupaten/kota diperoleh melalui proses pengolahan geometri dari GeoJSON BIG tersebut, bukan dengan mengambil koordinat secara terpisah dari sumber lain. Prosesnya dilakukan dengan mengubah geometri dari sistem koordinat EPSG:4326 ke EPSG:32749 (UTM Zona 49S), kemudian menghitung titik pusat geometri (centroid) setiap wilayah. Hasil titik pusat selanjutnya dikonversi kembali ke EPSG:4326 untuk memperoleh nilai lintang (latitude) dan bujur (longitude). Koordinat tersebut disimpan dalam file centroid_38_kabupaten_kota_jatim.csv, yang memuat kode wilayah, nama wilayah, latitude, longitude, dan jenis geometri. Nilai latitude dan longitude tersebut selanjutnya digunakan untuk mengisi kolom latitude dan longitude pada tabel wilayah di database MINOTABE.
 
@@ -55,9 +55,13 @@ Selain membandingkan perubahan produksi, halaman ini menyediakan pengurutan wila
 Wilayah dengan jarak rute jalan terpendek ditandai menggunakan pin berbentuk bintang berwarna kuning dan garis batas wilayah berwarna kuning. Sementara itu, titik acuan kabupaten/kota lainnya tetap ditampilkan menggunakan pin biru. Perhitungan jarak dan estimasi waktu tempuh menggunakan layanan Open Source Routing Machine (OSRM) secara daring. Dengan demikian, komputer harus terhubung ke internet dan koordinat lokasi SPPG pengguna dikirimkan ke layanan OSRM untuk memperoleh informasi rute. Estimasi waktu yang dihasilkan merupakan perkiraan berdasarkan jaringan jalan dan tidak mencerminkan kondisi lalu lintas secara langsung. Layanan publik OSRM dapat memiliki batas penggunaan dan sewaktu-waktu tidak tersedia.
 
 Sumber layanan peta dan rute:
+
 OpenStreetMap: [Hak Cipta dan Kontributor.](https://www.openstreetmap.org/copyright)
+
 OpenStreetMap Foundation: [Tile Usage Polic](https://operations.osmfoundation.org/policies/tiles/)
+
 OpenStreetMap.de: [Layanan Tile Peta](https://www.openstreetmap.de/).
+
 OSRM: [Open Source Routing Machine.](https://project-osrm.org/)
 ## Pendataan lokasi SPPG
 
