@@ -36,36 +36,29 @@
 ## INFOMRASI DATA YANG DIGUNAKAN
 ## Peta perbandingan wilayah
 
-Halaman perbandingan menggunakan tile OpenStreetMap.de secara daring, sehingga
-komputer yang menjalankan GUI perlu terhubung ke internet untuk menampilkan latar peta.
-Wilayah yang dibandingkan diwarnai dari data batas kabupaten/kota GeoJSON lokal.
-Data batas [Indonesia ADM2 dari geoBoundaries](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/)
-bersumber dari BPS, WFP, dan OCHA ROAP, tahun batas 2020, dengan lisensi
-[CC BY 3.0 IGO](https://creativecommons.org/licenses/by/3.0/igo/).
+Halaman perbandingan menggunakan tile OpenStreetMap (OSM) melalui layanan daring OpenStreetMap.de sebagai latar belakang peta. Oleh karena itu, komputer yang menjalankan aplikasi GUI harus terhubung ke internet agar peta dapat ditampilkan. Sementara itu, batas administrasi kabupaten/kota yang digunakan untuk visualisasi disimpan secara lokal dalam format GeoJSON.
 
-Tile peta © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
-dan tunduk pada [kebijakan penggunaan tile](https://operations.osmfoundation.org/policies/tiles/).
-Persentase tren dibandingkan dari tahun pertama ke tahun terakhir yang dipilih:
-penurunan memakai gradasi merah-oranye hingga -15%, 0% netral, dan kenaikan
-memakai gradasi hijau hingga +15%; nilai di luar rentang memakai warna batas.
-Jika data tahun awal atau akhir tidak tersedia, atau produksi tahun awal bernilai
-nol, wilayah ditampilkan sebagai data yang tidak cukup untuk menghitung persentase.
-Nama kabupaten/kota ditampilkan di atas area berwarna. Jika user sudah menyimpan
-lokasi SPPG, pin milik akun yang sedang masuk juga ditampilkan; peta menyesuaikan
-batas tampilan agar pin tetap terlihat. Lokasi akun lain tidak ditampilkan.
+Data batas administrasi wilayah Jawa Timur diperoleh dari Badan Informasi Geospasial (BIG) melalui layanan Geoservices BIG, pada layer Batas Wilayah Administrasi Kabupaten/Kota (BATAS_KABKOTA_AR). Pengambilan data dilakukan dengan memfilter fitur berdasarkan atribut WADMPR dengan nilai Jawa Timur. Selanjutnya, atribut WADMKK digunakan untuk memperoleh nama kabupaten/kota, sedangkan KDPKAB digunakan sebagai kode identifikasi wilayah. Geometri yang diperoleh kemudian digabungkan (dissolve) berdasarkan kode KDPKAB menggunakan pustaka Shapely sehingga setiap kabupaten/kota direpresentasikan sebagai satu fitur geometri. Hasil pengolahan disimpan dalam file poligon_big_jawa_timur.geojson dengan sistem koordinat geografis EPSG:4326. Proses validasi dilakukan untuk memastikan hasil pengolahan mencakup 38 kabupaten/kota di Jawa Timur.
 
-Peta perbandingan juga mengurutkan wilayah terpilih berdasarkan jarak dan
-estimasi waktu rute jalan dari lokasi SPPG ke koordinat acuan wilayah.
-Koordinat tujuan dibaca dari kolom `latitude` dan `longitude` pada tabel
-`wilayah`; isi kolom tersebut terlebih dahulu menggunakan data koordinat
-kabupaten/kota. Tombol pada setiap baris menampilkan rute wilayah itu di peta.
-Wilayah dengan jarak jalan terpendek diberi pin bintang kuning dan garis batas
-kuning; titik acuan wilayah lain tetap ditampilkan dengan pin biru.
-Perhitungan rute memakai layanan OSRM daring, sehingga komputer harus
-terhubung ke internet dan koordinat lokasi SPPG dikirim ke layanan tersebut.
-Estimasi waktu tidak mencerminkan lalu lintas langsung. Layanan publik dapat
-memiliki batas penggunaan atau sewaktu-waktu tidak tersedia.
+Sumber data batas wilayah:
 
+Badan Informasi Geospasial (BIG): Layanan Batas Wilayah Administrasi Kabupaten/Kota.
+
+Koordinat acuan setiap kabupaten/kota diperoleh melalui proses pengolahan geometri dari GeoJSON BIG tersebut, bukan dengan mengambil koordinat secara terpisah dari sumber lain. Prosesnya dilakukan dengan mengubah geometri dari sistem koordinat EPSG:4326 ke EPSG:32749 (UTM Zona 49S), kemudian menghitung titik pusat geometri (centroid) setiap wilayah. Hasil titik pusat selanjutnya dikonversi kembali ke EPSG:4326 untuk memperoleh nilai lintang (latitude) dan bujur (longitude). Koordinat tersebut disimpan dalam file centroid_38_kabupaten_kota_jatim.csv, yang memuat kode wilayah, nama wilayah, latitude, longitude, dan jenis geometri. Nilai latitude dan longitude tersebut selanjutnya digunakan untuk mengisi kolom latitude dan longitude pada tabel wilayah di database MINOTABE.
+
+Dalam peta perbandingan, setiap kabupaten/kota diberi warna berdasarkan persentase perubahan produksi antara tahun pertama dan tahun terakhir yang dipilih. Penurunan produksi ditampilkan menggunakan gradasi merah hingga oranye dengan batas perubahan -15%, nilai 0% ditampilkan sebagai warna netral, sedangkan kenaikan produksi ditampilkan menggunakan gradasi hijau hingga +15%. Nilai perubahan yang berada di luar rentang tersebut menggunakan warna pada batas skala. Apabila data produksi pada tahun awal atau tahun akhir tidak tersedia, atau produksi pada tahun awal bernilai nol, wilayah dikategorikan sebagai data yang tidak mencukupi untuk menghitung persentase perubahan. Nama kabupaten/kota ditampilkan di atas masing-masing area berwarna untuk memudahkan identifikasi wilayah.
+
+Apabila pengguna telah menyimpan lokasi SPPG, peta juga menampilkan pin lokasi milik akun yang sedang masuk. Batas tampilan peta disesuaikan agar seluruh pin yang relevan tetap terlihat. Lokasi SPPG milik akun lain tidak ditampilkan.
+
+Selain membandingkan perubahan produksi, halaman ini menyediakan pengurutan wilayah berdasarkan jarak dan estimasi waktu tempuh melalui rute jalan dari lokasi SPPG pengguna menuju koordinat acuan masing-masing kabupaten/kota. Koordinat tujuan diperoleh dari kolom latitude dan longitude pada tabel wilayah di database. Pengguna dapat menekan tombol pada setiap baris untuk menampilkan rute menuju wilayah yang dipilih pada peta.
+
+Wilayah dengan jarak rute jalan terpendek ditandai menggunakan pin berbentuk bintang berwarna kuning dan garis batas wilayah berwarna kuning. Sementara itu, titik acuan kabupaten/kota lainnya tetap ditampilkan menggunakan pin biru. Perhitungan jarak dan estimasi waktu tempuh menggunakan layanan Open Source Routing Machine (OSRM) secara daring. Dengan demikian, komputer harus terhubung ke internet dan koordinat lokasi SPPG pengguna dikirimkan ke layanan OSRM untuk memperoleh informasi rute. Estimasi waktu yang dihasilkan merupakan perkiraan berdasarkan jaringan jalan dan tidak mencerminkan kondisi lalu lintas secara langsung. Layanan publik OSRM dapat memiliki batas penggunaan dan sewaktu-waktu tidak tersedia.
+
+Sumber layanan peta dan rute:
+OpenStreetMap: [Hak Cipta dan Kontributor.](https://www.openstreetmap.org/copyright)
+OpenStreetMap Foundation: [Tile Usage Polic](https://operations.osmfoundation.org/policies/tiles/)
+OpenStreetMap.de: [Layanan Tile Peta](https://www.openstreetmap.de/).
+OSRM: [Open Source Routing Machine.](https://project-osrm.org/)
 ## Pendataan lokasi SPPG
 
 Menu Pendataan Lokasi menyimpan satu lokasi untuk setiap akun pada tabel
