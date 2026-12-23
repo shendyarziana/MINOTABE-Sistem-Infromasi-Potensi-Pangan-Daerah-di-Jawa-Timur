@@ -34,6 +34,18 @@
 
 
 ## INFOMRASI DATA YANG DIGUNAKAN DAN INFORMASI PENGGUNAAN DATA
+## Produksi
+Data produksi yang diterbitkan oleh Badan Pusat Statistik (BPS) Provinsi Jawa Timur, dikelompokkan berdasarkan komoditas dan wilayah penghasil. Setiap catatan produksi merepresentasikan jumlah produksi suatu komoditas pada wilayah dan tahun tertentu. Data digunakan untuk menggambarkan kondisi serta perkembangan produksi komoditas di 38 kabupaten/kota di Provinsi Jawa Timur.
+
+Pengelompokan komoditas dalam aplikasi mencakup beberapa kategori, antara lain:
+
+Tanaman Pangan: kelompok komoditas hasil produksi tanaman pangan.
+
+Peternakan: kelompok komoditas yang berkaitan dengan hasil produksi peternakan.
+
+Hortikultura: kelompok komoditas sayuran, buah-buahan, dan hasil hortikultura lainnya.
+
+
 ## Peta perbandingan wilayah
 
 Halaman perbandingan menggunakan tile OpenStreetMap (OSM) melalui layanan daring OpenStreetMap.de sebagai latar belakang peta. Oleh karena itu, komputer yang menjalankan aplikasi GUI harus terhubung ke internet agar peta dapat ditampilkan. Sementara itu, batas administrasi kabupaten/kota yang digunakan untuk visualisasi disimpan secara lokal dalam format GeoJSON.
@@ -82,3 +94,4 @@ Menu **Tren Harga Produsen** menampilkan data harga produsen tingkat Provinsi Ja
 Komoditas dan pilihan semester pada halaman harga dimuat berdasarkan data yang tersedia di database. Periode yang belum memiliki data tidak ditampilkan. Tabel ringkasan memuat semua komoditas yang memiliki harga pada kedua bulan pembanding di akhir semester. Sementara itu, kartu perubahan harga tetap merangkum tujuh komoditas utama.
 
 File `query_tren_harga.sql` merupakan referensi query `SELECT` yang digunakan aplikasi, bukan skrip migrasi yang perlu dijalankan melalui phpMyAdmin. Placeholder query mengikuti format PyMySQL (`%s`).
+
