@@ -27,6 +27,13 @@
 
 `python main.py` tetap menjalankan antarmuka CLI. Database MySQL harus aktif dan dapat diakses dari komputer yang menjalankan aplikasi.
 
+## Catatan
+- python main.py tetap digunakan untuk menjalankan antarmuka CLI (Command Line Interface).
+- python run_gui.py digunakan untuk menjalankan aplikasi berbasis GUI (Graphical User Interface).
+- Jika ingin mendaftarkan akun SPPG menggunakan email, jalankan kelola_email_sppg.py terlebih dahulu untuk menambahkan dan mengelola daftar email yang diizinkan melakukan pendaftaran akun.
+
+
+## INFOMRASI DATA YANG DIGUNAKAN
 ## Peta perbandingan wilayah
 
 Halaman perbandingan menggunakan tile OpenStreetMap.de secara daring, sehingga
