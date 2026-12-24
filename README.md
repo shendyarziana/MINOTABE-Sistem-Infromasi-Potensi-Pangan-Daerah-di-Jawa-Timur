@@ -1,5 +1,9 @@
 # MINOTABE
-
+# Nama Kelompok 
+1. Muhammad Maghfirza Ardifa Widyanto (25032014037)
+2. Reyfani Nazuwa Putri (25032014076)
+3. Shendy Arziana Cahyani (25032014076
+   
 ## Menjalankan aplikasi desktop
 
 1. Pastikan Python dan server MySQL/Laragon sudah tersedia.
